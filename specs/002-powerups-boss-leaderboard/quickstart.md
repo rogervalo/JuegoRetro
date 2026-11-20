@@ -27,12 +27,13 @@ Cobertura esperada:
 
 - `powerups.test.js`: drops con tirada forzada, caída, recogida, renovación,
   vida extra con tope, escudo y disparo doble.
-- `boss.test.js`: oleadas de jefe, escalado, impactos, recompensa, drop y
-  precedencia con el fin de partida.
+- `boss.test.js`: oleadas de jefe, escalado, movimiento con rebote y disparo.
 - `leaderboard.test.js`: validación, orden, recorte a cinco, persistencia,
   corrupción y almacenamiento bloqueado.
-- `collision.test.js`, `game-state.test.js`, `formation.test.js` y
-  `sound.test.js`: regresiones del juego base.
+- `collision.test.js`: impactos al jefe, recompensa, drop, precedencia con el
+  fin de partida y regresiones de colisiones.
+- `game-state.test.js`, `formation.test.js` y `sound.test.js`: regresiones del
+  juego base.
 
 Todas las pruebas deben pasar sin DOM ni navegador.
 

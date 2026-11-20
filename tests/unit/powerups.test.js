@@ -33,7 +33,7 @@ test('maybeDrop respeta la probabilidad y el tope de power-ups', () => {
 
 test('un power-up cae y se desactiva al cruzar el borde inferior', () => {
   const powerUp = powerupEntity.createPowerUp('shield', 100, 10, config);
-  for (let i = 0; i < 400; i += 1) {
+  for (let i = 0; i < 600; i += 1) {
     powerupEntity.advancePowerUp(powerUp, config.fixedStep, config);
   }
   assert.equal(powerUp.active, false);

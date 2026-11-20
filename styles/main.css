@@ -95,6 +95,55 @@ body {
   text-shadow: 0 0 10px rgba(182, 255, 60, 0.8);
 }
 
+.screen__note {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  letter-spacing: 0.06em;
+  color: var(--magenta);
+  text-shadow: 0 0 10px rgba(255, 47, 185, 0.8);
+}
+
+.scores {
+  width: min(560px, 100%);
+  border-collapse: collapse;
+  font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+  letter-spacing: 0.05em;
+}
+
+.scores th,
+.scores td {
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+  text-align: center;
+}
+
+.scores th {
+  color: var(--cyan);
+  font-weight: normal;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+.scores tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.scores__score {
+  color: var(--lime);
+  text-shadow: 0 0 8px rgba(182, 255, 60, 0.7);
+}
+
+.scores__empty {
+  padding: 10px 8px;
+  color: rgba(217, 250, 255, 0.65);
+}
+
+.score-row--new td {
+  color: var(--magenta);
+  text-shadow: 0 0 8px rgba(255, 47, 185, 0.8);
+}
+
 .neon-button {
   cursor: pointer;
   padding: 12px 28px;

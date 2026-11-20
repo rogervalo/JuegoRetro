@@ -64,6 +64,47 @@
     return canvas;
   }
 
+  function createPowerUpSprite(theme, type) {
+    var canvas = makeCanvas(36, 36);
+    var ctx = canvas.getContext('2d');
+    var color = theme.powerUps[type];
+    if (type === 'double') {
+      glowRect(ctx, color, 8, 7, 6, 22, theme.glow);
+      glowRect(ctx, color, 22, 7, 6, 22, theme.glow);
+    } else if (type === 'shield') {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = theme.glow;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(18, 18, 11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(18, 18, 5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      glowRect(ctx, color, 15, 7, 6, 22, theme.glow);
+      glowRect(ctx, color, 7, 15, 22, 6, theme.glow);
+    }
+    return canvas;
+  }
+
+  function createBossSprite(theme) {
+    var canvas = makeCanvas(220, 120);
+    var ctx = canvas.getContext('2d');
+    glowRect(ctx, theme.boss, 20, 30, 180, 52, theme.glow);
+    glowRect(ctx, theme.boss, 0, 44, 28, 24, theme.glow * 0.7);
+    glowRect(ctx, theme.boss, 192, 44, 28, 24, theme.glow * 0.7);
+    glowRect(ctx, theme.bossCore, 88, 40, 44, 32, theme.glow);
+    glowRect(ctx, theme.background, 96, 48, 28, 12, 0);
+    glowRect(ctx, theme.lime, 58, 54, 18, 10, theme.glow * 0.6);
+    glowRect(ctx, theme.lime, 144, 54, 18, 10, theme.glow * 0.6);
+    glowRect(ctx, theme.bossCore, 76, 88, 68, 8, theme.glow * 0.6);
+    return canvas;
+  }
+
   function createScanlines(config, theme) {
     var canvas = makeCanvas(config.fieldWidth, config.fieldHeight);
     var ctx = canvas.getContext('2d');
@@ -86,6 +127,12 @@
         player: createBulletSprite(theme, theme.bulletPlayer, 14),
         enemy: createBulletSprite(theme, theme.bulletEnemy, 12)
       },
+      powerUps: {
+        double: createPowerUpSprite(theme, 'double'),
+        shield: createPowerUpSprite(theme, 'shield'),
+        life: createPowerUpSprite(theme, 'life')
+      },
+      boss: createBossSprite(theme),
       scanlines: createScanlines(config, theme)
     };
   }

@@ -14,30 +14,58 @@
     <section id="start-screen" class="screen">
       <h2 class="screen__title">SPACE INVADERS <span>NEON</span></h2>
       <p class="screen__hint">Usa las flechas para moverte y ESPACIO para disparar</p>
-      <p class="screen__record">Récord: <span id="start-best">0</span></p>
+      <table class="scores" aria-label="Mejores puntajes">
+        <caption class="sr-only">Mejores puntajes</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Puntos</th>
+            <th scope="col">Oleada</th>
+            <th scope="col">Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="start-scores"></tbody>
+      </table>
       <button id="start-button" class="neon-button" type="button">Empezar partida</button>
     </section>
 
     <section id="gameover-screen" class="screen hidden">
       <h2 class="screen__title">FIN DE LA PARTIDA</h2>
       <p class="screen__score">Puntuación: <span id="final-score">0</span></p>
-      <p class="screen__record">Récord: <span id="final-best">0</span></p>
+      <table class="scores" aria-label="Mejores puntajes">
+        <caption class="sr-only">Mejores puntajes</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Puntos</th>
+            <th scope="col">Oleada</th>
+            <th scope="col">Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="final-scores"></tbody>
+      </table>
+      <p id="final-note" class="screen__note"></p>
       <button id="restart-button" class="neon-button" type="button">Reiniciar</button>
     </section>
   </main>
 
   <script src="src/core/config.js"></script>
+  <script src="src/core/geometry.js"></script>
   <script src="src/entities/ship.js"></script>
   <script src="src/entities/invader.js"></script>
   <script src="src/entities/bullet.js"></script>
+  <script src="src/entities/powerup.js"></script>
   <script src="src/entities/formation.js"></script>
+  <script src="src/entities/boss.js"></script>
   <script src="src/state/game-state.js"></script>
-  <script src="src/state/record.js"></script>
+  <script src="src/state/leaderboard.js"></script>
   <script src="src/input/keyboard.js"></script>
   <script src="src/render/theme.js"></script>
   <script src="src/render/sprites.js"></script>
   <script src="src/render/renderer.js"></script>
   <script src="src/ui/screens.js"></script>
+  <script src="src/core/powerups.js"></script>
+  <script src="src/core/combat.js"></script>
   <script src="src/core/game.js"></script>
   <script src="src/audio/sound.js"></script>
   <script src="src/core/loop.js"></script>
@@ -52,9 +80,10 @@
       } catch (error) {
         storage = null;
       }
-      var store = J.record.createRecordStore(storage, config);
-      var loaded = store.load();
-      var state = J.gameState.createGameState(config, loaded.value);
+      var leaderboard = J.leaderboard.createLeaderboardStore(storage, config);
+      var loaded = leaderboard.load();
+      var best = loaded.entries.length ? loaded.entries[0].score : 0;
+      var state = J.gameState.createGameState(config, best);
       var input = J.keyboard.createInput(window);
       var sound = J.sound.createSoundEngine();
       window.addEventListener('pointerdown', function () { sound.unlock(); }, { once: true });
@@ -68,9 +97,10 @@
         gameoverScreen: document.getElementById('gameover-screen'),
         startButton: document.getElementById('start-button'),
         restartButton: document.getElementById('restart-button'),
-        startBest: document.getElementById('start-best'),
+        startScores: document.getElementById('start-scores'),
+        finalScores: document.getElementById('final-scores'),
         finalScore: document.getElementById('final-score'),
-        finalBest: document.getElementById('final-best')
+        finalNote: document.getElementById('final-note')
       });
       J.loop.createLoop({
         state: state,
@@ -78,11 +108,11 @@
         input: input,
         renderer: renderer,
         screens: screens,
-        store: store,
+        leaderboard: leaderboard,
         sound: sound,
-        best: loaded.value
+        best: best
       });
-      screens.showStart(loaded.value);
+      screens.showStart(loaded.entries);
     }());
   </script>
 </body>

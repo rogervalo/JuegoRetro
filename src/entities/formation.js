@@ -34,6 +34,19 @@
     };
   }
 
+  function createEmptyFormation(wave, config) {
+    return {
+      wave: wave,
+      enemies: [],
+      offsetX: 0,
+      offsetY: 0,
+      direction: 1,
+      stepDown: Math.round(config.fieldHeight * 0.03),
+      speed: 0,
+      fireCooldown: config.enemyFireInterval
+    };
+  }
+
   function bounds(formation) {
     var min = Infinity;
     var max = -Infinity;
@@ -76,6 +89,7 @@
 
   return {
     createFormation: createFormation,
+    createEmptyFormation: createEmptyFormation,
     bounds: bounds,
     stepFormation: stepFormation,
     consumeEnemyFire: consumeEnemyFire

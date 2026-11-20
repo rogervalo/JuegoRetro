@@ -25,6 +25,13 @@
       state.bullets[i].prevX = state.bullets[i].x;
       state.bullets[i].prevY = state.bullets[i].y;
     }
+    if (state.powerUps) {
+      for (var j = 0; j < state.powerUps.length; j += 1) {
+        state.powerUps[j].prevX = state.powerUps[j].x;
+        state.powerUps[j].prevY = state.powerUps[j].y;
+      }
+    }
+    if (state.boss) state.boss.prevX = state.boss.x;
   }
 
   function audioSnapshot(state) {
@@ -43,7 +50,7 @@
     var input = options.input;
     var renderer = options.renderer;
     var screens = options.screens;
-    var store = options.store;
+    var leaderboard = options.leaderboard;
     var sound = options.sound || null;
     var best = options.best;
     var last = 0;
@@ -83,9 +90,9 @@
         steps += 1;
         if (state.phase === 'gameover' && !gameOverHandled) {
           gameOverHandled = true;
-          var saved = store.save(state.best);
-          best = saved.value;
-          screens.showGameOver(state, best);
+          var result = leaderboard.add(state.score, state.wave, leaderboard.today());
+          best = result.entries.length ? result.entries[0].score : 0;
+          screens.showGameOver(state, result);
         }
       }
       if (steps === 5) accumulator = 0;

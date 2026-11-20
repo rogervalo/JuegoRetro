@@ -29,9 +29,9 @@ implementación y validación independientes. Las citas `data-model.md` →
 
 **Purpose**: Constantes y utilidades compartidas por las tres historias.
 
-- [ ] T001 [P] Añadir en `src/core/config.js` los campos nuevos de `data-model.md` → `GameConfig.powerUpDropChance`, `GameConfig.powerUpFallSpeed`, `GameConfig.powerUpSize`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives`, `GameConfig.extraLifeBonus`, `GameConfig.bossEvery`, `GameConfig.bossBaseHealth`, `GameConfig.bossHealthGrowth`, `GameConfig.bossBasePoints`, `GameConfig.bossPointsGrowth`, `GameConfig.bossSpeed`, `GameConfig.bossSpeedGrowth`, `GameConfig.bossSpeedMax`, `GameConfig.bossFireInterval`, `GameConfig.bossFireIntervalStep`, `GameConfig.bossFireIntervalMin`, `GameConfig.bossWidth`, `GameConfig.bossHeight`, `GameConfig.bossTop`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.randomSeed`, conservando `Object.freeze`.
-- [ ] T002 [P] Crear `src/core/geometry.js` con la función pura `overlaps(a, b)` de colisión AABB, según `contracts/gameplay-contract.md` → `src/core/geometry.js`.
-- [ ] T003 [P] Añadir en `src/render/theme.js` los colores de power-ups, jefe, núcleo, barra de vida, fondo de barra y aura de escudo, manteniendo la paleta neón existente.
+- [x] T001 [P] Añadir en `src/core/config.js` los campos nuevos de `data-model.md` → `GameConfig.powerUpDropChance`, `GameConfig.powerUpFallSpeed`, `GameConfig.powerUpSize`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives`, `GameConfig.extraLifeBonus`, `GameConfig.bossEvery`, `GameConfig.bossBaseHealth`, `GameConfig.bossHealthGrowth`, `GameConfig.bossBasePoints`, `GameConfig.bossPointsGrowth`, `GameConfig.bossSpeed`, `GameConfig.bossSpeedGrowth`, `GameConfig.bossSpeedMax`, `GameConfig.bossFireInterval`, `GameConfig.bossFireIntervalStep`, `GameConfig.bossFireIntervalMin`, `GameConfig.bossWidth`, `GameConfig.bossHeight`, `GameConfig.bossTop`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.randomSeed`, conservando `Object.freeze`.
+- [x] T002 [P] Crear `src/core/geometry.js` con la función pura `overlaps(a, b)` de colisión AABB, según `contracts/gameplay-contract.md` → `src/core/geometry.js`.
+- [x] T003 [P] Añadir en `src/render/theme.js` los colores de power-ups, jefe, núcleo, barra de vida, fondo de barra y aura de escudo, manteniendo la paleta neón existente.
 
 **Checkpoint**: Constantes y utilidades listas para las historias.
 
@@ -43,8 +43,8 @@ implementación y validación independientes. Las citas `data-model.md` →
 
 **⚠️ CRITICAL**: Ninguna historia puede empezar hasta completar esta fase.
 
-- [ ] T004 Extender `src/state/game-state.js` con `boss: null`, `powerUps: []`, `effects: { doubleShot: 0, shield: 0 }` y `rngState: config.randomSeed`; respetar `data-model.md` → `GameState.phase`, `GameState.score`, `GameState.best`, `GameState.lives`, `GameState.wave`, `GameState.formation`, `GameState.boss`, `GameState.powerUps`, `GameState.effects`, `GameState.rngState`, `GameState.invulnerabilityLeft` y los límites de `Ship.x`/`Ship.speed`.
-- [ ] T005 [P] Añadir `countActivePlayerBullets(bullets)` en `src/entities/bullet.js` y conservar `createBullet`/`advanceBullet`; respetar `data-model.md` → `Bullet.owner` y `Bullet.active`.
+- [x] T004 Extender `src/state/game-state.js` con `boss: null`, `powerUps: []`, `effects: { doubleShot: 0, shield: 0 }` y `rngState: config.randomSeed`; respetar `data-model.md` → `GameState.phase`, `GameState.score`, `GameState.best`, `GameState.lives`, `GameState.wave`, `GameState.formation`, `GameState.boss`, `GameState.powerUps`, `GameState.effects`, `GameState.rngState`, `GameState.invulnerabilityLeft` y los límites de `Ship.x`/`Ship.speed`.
+- [x] T005 [P] Añadir `countActivePlayerBullets(bullets)` en `src/entities/bullet.js` y conservar `createBullet`/`advanceBullet`; respetar `data-model.md` → `Bullet.owner` y `Bullet.active`.
 
 **Checkpoint**: Estado base listo; US1, US2 y US3 pueden comenzar.
 
@@ -61,21 +61,21 @@ efecto, la cuenta atrás y la expiración; ejecutar
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Añadir pruebas de drops, caída, recogida, renovación, vida extra con tope, escudo y disparo doble en `tests/unit/powerups.test.js`; cubrir `data-model.md` → `PowerUp.type`, `PowerUp.active`, `PowerUp.velocityY`, `ActiveEffects.doubleShot`, `ActiveEffects.shield`, `GameConfig.powerUpDropChance`, `GameConfig.maxPowerUps`, `GameConfig.maxLives` y `GameConfig.extraLifeBonus`.
-- [ ] T007 [P] [US1] Actualizar `tests/unit/collision.test.js` para verificar que el disparo doble crea dos proyectiles, respeta el límite de salva y vuelve a uno al expirar; cubrir `data-model.md` → `Bullet.owner`, `Bullet.active` y `ActiveEffects.doubleShot`.
-- [ ] T008 [P] [US1] Actualizar `tests/unit/game-state.test.js` para verificar escudo frente a `loseLife`, decremento de efectos con `dt`, vida extra y reinicio que limpia efectos; cubrir `data-model.md` → `GameState.effects`, `GameState.lives`, `GameState.invulnerabilityLeft`, `ActiveEffects.shield` y `GameConfig.maxLives`.
+- [x] T006 [P] [US1] Añadir pruebas de drops, caída, recogida, renovación, vida extra con tope, escudo y disparo doble en `tests/unit/powerups.test.js`; cubrir `data-model.md` → `PowerUp.type`, `PowerUp.active`, `PowerUp.velocityY`, `ActiveEffects.doubleShot`, `ActiveEffects.shield`, `GameConfig.powerUpDropChance`, `GameConfig.maxPowerUps`, `GameConfig.maxLives` y `GameConfig.extraLifeBonus`.
+- [x] T007 [P] [US1] Actualizar `tests/unit/collision.test.js` para verificar que el disparo doble crea dos proyectiles, respeta el límite de salva y vuelve a uno al expirar; cubrir `data-model.md` → `Bullet.owner`, `Bullet.active` y `ActiveEffects.doubleShot`.
+- [x] T008 [P] [US1] Actualizar `tests/unit/game-state.test.js` para verificar escudo frente a `loseLife`, decremento de efectos con `dt`, vida extra y reinicio que limpia efectos; cubrir `data-model.md` → `GameState.effects`, `GameState.lives`, `GameState.invulnerabilityLeft`, `ActiveEffects.shield` y `GameConfig.maxLives`.
 
 ### Implementation for User Story 1
 
-- [ ] T009 [P] [US1] Crear `src/entities/powerup.js` con `createPowerUp` y `advancePowerUp`; respetar `data-model.md` → `PowerUp.id`, `PowerUp.type`, `PowerUp.x`, `PowerUp.y`, `PowerUp.prevX`, `PowerUp.prevY`, `PowerUp.width`, `PowerUp.height`, `PowerUp.velocityY` y `PowerUp.active`.
-- [ ] T010 [US1] Implementar `src/core/powerups.js` con `nextRandom`, `maybeDrop`, `dropPowerUp`, `advancePowerUps`, `updateEffects`, `isShieldActive` e `isDoubleShotActive`; respetar `data-model.md` → `GameState.rngState`, `GameState.powerUps`, `GameState.effects`, `PowerUp.*`, `ActiveEffects.doubleShot`, `ActiveEffects.shield` y `GameConfig.powerUpDropChance`, `GameConfig.powerUpFallSpeed`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives`, `GameConfig.extraLifeBonus` y `GameConfig.randomSeed`.
-- [ ] T011 [US1] Crear `src/core/combat.js` con `resolvePlayerShots` para impactos jugador→enemigo, puntos, `best` y drop de power-up; respetar `data-model.md` → `Invader.alive`, `Invader.points`, `GameState.score`, `GameState.best`, `GameState.phase` y `PowerUp.active`.
-- [ ] T012 [US1] Integrar power-ups en `src/core/game.js`: actualizar efectos, avanzar/recoger power-ups, permitir hasta dos proyectiles con disparo doble, aplicar escudo en `loseLife`, limpiar efectos al iniciar y mantener la formación; respetar `data-model.md` → `GameState.powerUps`, `GameState.effects`, `GameState.lives`, `GameState.invulnerabilityLeft`, `Ship.x`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives` y `GameConfig.extraLifeBonus`.
-- [ ] T013 [P] [US1] Añadir a `src/render/sprites.js` los tres iconos de power-up (dos barras, anillo y cruz) con caché fuera de pantalla; usar `data-model.md` → `PowerUp.type` para el mapeo visual.
-- [ ] T014 [US1] Actualizar `src/render/renderer.js` para dibujar power-ups interpolados, la lista de efectos activos con segundos restantes y el aura de escudo; respetar `data-model.md` → `PowerUp.prevX`, `PowerUp.prevY`, `PowerUp.active`, `GameState.effects`, `ActiveEffects.doubleShot` y `ActiveEffects.shield`.
-- [ ] T015 [US1] Actualizar `src/core/loop.js` para marcar `prevX`/`prevY` de los power-ups antes de cada paso y mantener el conteo de proyectiles para el sonido de disparo; cubrir `data-model.md` → `PowerUp.prevX`, `PowerUp.prevY`, `Bullet.owner` y `Bullet.active`.
-- [ ] T016 [US1] Añadir en `index.html` los `<script>` de `src/core/geometry.js`, `src/entities/powerup.js`, `src/core/powerups.js` y `src/core/combat.js` en orden de dependencia.
-- [ ] T017 [US1] Validar US1 de forma independiente con `node --test tests/unit/powerups.test.js tests/unit/collision.test.js tests/unit/game-state.test.js` y una partida en `index.html`; corregir cualquier regresión antes del checkpoint.
+- [x] T009 [P] [US1] Crear `src/entities/powerup.js` con `createPowerUp` y `advancePowerUp`; respetar `data-model.md` → `PowerUp.id`, `PowerUp.type`, `PowerUp.x`, `PowerUp.y`, `PowerUp.prevX`, `PowerUp.prevY`, `PowerUp.width`, `PowerUp.height`, `PowerUp.velocityY` y `PowerUp.active`.
+- [x] T010 [US1] Implementar `src/core/powerups.js` con `nextRandom`, `maybeDrop`, `dropPowerUp`, `advancePowerUps`, `updateEffects`, `isShieldActive` e `isDoubleShotActive`; respetar `data-model.md` → `GameState.rngState`, `GameState.powerUps`, `GameState.effects`, `PowerUp.*`, `ActiveEffects.doubleShot`, `ActiveEffects.shield` y `GameConfig.powerUpDropChance`, `GameConfig.powerUpFallSpeed`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives`, `GameConfig.extraLifeBonus` y `GameConfig.randomSeed`.
+- [x] T011 [US1] Crear `src/core/combat.js` con `resolvePlayerShots` para impactos jugador→enemigo, puntos, `best` y drop de power-up; respetar `data-model.md` → `Invader.alive`, `Invader.points`, `GameState.score`, `GameState.best`, `GameState.phase` y `PowerUp.active`.
+- [x] T012 [US1] Integrar power-ups en `src/core/game.js`: actualizar efectos, avanzar/recoger power-ups, permitir hasta dos proyectiles con disparo doble, aplicar escudo en `loseLife`, limpiar efectos al iniciar y mantener la formación; respetar `data-model.md` → `GameState.powerUps`, `GameState.effects`, `GameState.lives`, `GameState.invulnerabilityLeft`, `Ship.x`, `GameConfig.maxPowerUps`, `GameConfig.doubleShotDuration`, `GameConfig.shieldDuration`, `GameConfig.maxLives` y `GameConfig.extraLifeBonus`.
+- [x] T013 [P] [US1] Añadir a `src/render/sprites.js` los tres iconos de power-up (dos barras, anillo y cruz) con caché fuera de pantalla; usar `data-model.md` → `PowerUp.type` para el mapeo visual.
+- [x] T014 [US1] Actualizar `src/render/renderer.js` para dibujar power-ups interpolados, la lista de efectos activos con segundos restantes y el aura de escudo; respetar `data-model.md` → `PowerUp.prevX`, `PowerUp.prevY`, `PowerUp.active`, `GameState.effects`, `ActiveEffects.doubleShot` y `ActiveEffects.shield`.
+- [x] T015 [US1] Actualizar `src/core/loop.js` para marcar `prevX`/`prevY` de los power-ups antes de cada paso y mantener el conteo de proyectiles para el sonido de disparo; cubrir `data-model.md` → `PowerUp.prevX`, `PowerUp.prevY`, `Bullet.owner` y `Bullet.active`.
+- [x] T016 [US1] Añadir en `index.html` los `<script>` de `src/core/geometry.js`, `src/entities/powerup.js`, `src/core/powerups.js` y `src/core/combat.js` en orden de dependencia.
+- [x] T017 [US1] Validar US1 de forma independiente con `node --test tests/unit/powerups.test.js tests/unit/collision.test.js tests/unit/game-state.test.js` y una partida en `index.html`; corregir cualquier regresión antes del checkpoint.
 
 **Checkpoint**: US1 funcional y demostrable por sí sola.
 
@@ -93,21 +93,21 @@ barra, reducir su vida con disparos y verificar recompensa y avance; ejecutar
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Añadir pruebas de oleada de jefe, escalado de vida/puntos/velocidad/cadencia, movimiento con rebote y disparo en `tests/unit/boss.test.js`; cubrir `data-model.md` → `Boss.health`, `Boss.maxHealth`, `Boss.points`, `Boss.speed`, `Boss.direction`, `Boss.fireInterval`, `Boss.fireCooldown`, `Boss.wave`, `Boss.encounter`, `GameConfig.bossEvery`, `GameConfig.bossBaseHealth`, `GameConfig.bossHealthGrowth`, `GameConfig.bossBasePoints`, `GameConfig.bossPointsGrowth`, `GameConfig.bossSpeed`, `GameConfig.bossSpeedGrowth`, `GameConfig.bossSpeedMax`, `GameConfig.bossFireInterval`, `GameConfig.bossFireIntervalStep` y `GameConfig.bossFireIntervalMin`.
-- [ ] T019 [P] [US2] Ampliar `tests/unit/collision.test.js` con impactos al jefe, derrota con recompensa/drop y precedencia cuando la última vida cae en el mismo paso; cubrir `data-model.md` → `Boss.health`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `GameState.phase`, `GameState.score` y `GameState.best`.
+- [x] T018 [P] [US2] Añadir pruebas de oleada de jefe, escalado de vida/puntos/velocidad/cadencia, movimiento con rebote y disparo en `tests/unit/boss.test.js`; cubrir `data-model.md` → `Boss.health`, `Boss.maxHealth`, `Boss.points`, `Boss.speed`, `Boss.direction`, `Boss.fireInterval`, `Boss.fireCooldown`, `Boss.wave`, `Boss.encounter`, `GameConfig.bossEvery`, `GameConfig.bossBaseHealth`, `GameConfig.bossHealthGrowth`, `GameConfig.bossBasePoints`, `GameConfig.bossPointsGrowth`, `GameConfig.bossSpeed`, `GameConfig.bossSpeedGrowth`, `GameConfig.bossSpeedMax`, `GameConfig.bossFireInterval`, `GameConfig.bossFireIntervalStep` y `GameConfig.bossFireIntervalMin`.
+- [x] T019 [P] [US2] Ampliar `tests/unit/collision.test.js` con impactos al jefe, derrota con recompensa/drop y precedencia cuando la última vida cae en el mismo paso; cubrir `data-model.md` → `Boss.health`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `GameState.phase`, `GameState.score` y `GameState.best`.
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Crear `src/entities/boss.js` con `isBossWave`, `createBoss`, `stepBoss` y `consumeBossFire`; respetar `data-model.md` → `Boss.wave`, `Boss.encounter`, `Boss.x`, `Boss.y`, `Boss.prevX`, `Boss.width`, `Boss.height`, `Boss.health`, `Boss.maxHealth`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `Boss.speed`, `Boss.direction`, `Boss.fireInterval` y `Boss.fireCooldown`.
-- [ ] T021 [P] [US2] Añadir `createEmptyFormation(wave, config)` en `src/entities/formation.js` para oleadas de jefe; respetar `data-model.md` → `Formation.enemies`, `Formation.offsetX`, `Formation.offsetY`, `Formation.direction`, `Formation.speed` y `Formation.fireCooldown`.
-- [ ] T022 [US2] Ampliar `src/core/combat.js` con el daño al jefe y `finalizeBossDefeat` (puntos, `best`, drop y marca `rewarded`); respetar `data-model.md` → `Boss.health`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `GameState.phase`, `GameState.score` y `GameState.best`.
-- [ ] T023 [US2] Integrar el jefe en `src/core/game.js` con `startWave`, movimiento/disparo del jefe, daño por proyectil/contacto, avance tras la derrota y conservación de vida del jefe al perder una vida; respetar `data-model.md` → `GameState.boss`, `GameState.wave`, `Boss.alive`, `Boss.health`, `Boss.y`, `GameConfig.bossEvery`, `GameConfig.bossTop` y `GameConfig.bossWidth`.
-- [ ] T024 [P] [US2] Añadir a `src/render/sprites.js` el sprite del jefe con cuerpo, núcleo y ojos; usar `data-model.md` → `Boss.width` y `Boss.height` para el tamaño.
-- [ ] T025 [US2] Actualizar `src/render/renderer.js` para dibujar al jefe interpolado y la barra de vida con estado actual/máximo; respetar `data-model.md` → `Boss.prevX`, `Boss.health`, `Boss.maxHealth` y `Boss.alive`.
-- [ ] T026 [US2] Actualizar `src/core/loop.js` para marcar `prevX` del jefe antes de cada paso; cubrir `data-model.md` → `Boss.prevX` y `Boss.x`.
-- [ ] T027 [US2] Añadir en `index.html` el `<script>` de `src/entities/boss.js` después de la formación.
-- [ ] T028 [US2] Ampliar `tests/unit/game-state.test.js` con la transición a oleada de jefe, el avance tras la derrota y la conservación de vida del jefe al perder una vida; cubrir `data-model.md` → `GameState.wave`, `GameState.boss`, `Boss.health` y `Boss.alive`.
-- [ ] T029 [US2] Validar US2 de forma independiente con `node --test tests/unit/boss.test.js tests/unit/collision.test.js tests/unit/game-state.test.js` y una partida hasta la oleada 3; corregir regresiones antes del checkpoint.
+- [x] T020 [P] [US2] Crear `src/entities/boss.js` con `isBossWave`, `createBoss`, `stepBoss` y `consumeBossFire`; respetar `data-model.md` → `Boss.wave`, `Boss.encounter`, `Boss.x`, `Boss.y`, `Boss.prevX`, `Boss.width`, `Boss.height`, `Boss.health`, `Boss.maxHealth`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `Boss.speed`, `Boss.direction`, `Boss.fireInterval` y `Boss.fireCooldown`.
+- [x] T021 [P] [US2] Añadir `createEmptyFormation(wave, config)` en `src/entities/formation.js` para oleadas de jefe; respetar `data-model.md` → `Formation.enemies`, `Formation.offsetX`, `Formation.offsetY`, `Formation.direction`, `Formation.speed` y `Formation.fireCooldown`.
+- [x] T022 [US2] Ampliar `src/core/combat.js` con el daño al jefe y `finalizeBossDefeat` (puntos, `best`, drop y marca `rewarded`); respetar `data-model.md` → `Boss.health`, `Boss.alive`, `Boss.rewarded`, `Boss.points`, `GameState.phase`, `GameState.score` y `GameState.best`.
+- [x] T023 [US2] Integrar el jefe en `src/core/game.js` con `startWave`, movimiento/disparo del jefe, daño por proyectil/contacto, avance tras la derrota y conservación de vida del jefe al perder una vida; respetar `data-model.md` → `GameState.boss`, `GameState.wave`, `Boss.alive`, `Boss.health`, `Boss.y`, `GameConfig.bossEvery`, `GameConfig.bossTop` y `GameConfig.bossWidth`.
+- [x] T024 [P] [US2] Añadir a `src/render/sprites.js` el sprite del jefe con cuerpo, núcleo y ojos; usar `data-model.md` → `Boss.width` y `Boss.height` para el tamaño.
+- [x] T025 [US2] Actualizar `src/render/renderer.js` para dibujar al jefe interpolado y la barra de vida con estado actual/máximo; respetar `data-model.md` → `Boss.prevX`, `Boss.health`, `Boss.maxHealth` y `Boss.alive`.
+- [x] T026 [US2] Actualizar `src/core/loop.js` para marcar `prevX` del jefe antes de cada paso; cubrir `data-model.md` → `Boss.prevX` y `Boss.x`.
+- [x] T027 [US2] Añadir en `index.html` el `<script>` de `src/entities/boss.js` después de la formación.
+- [x] T028 [US2] Ampliar `tests/unit/game-state.test.js` con la transición a oleada de jefe, el avance tras la derrota y la conservación de vida del jefe al perder una vida; cubrir `data-model.md` → `GameState.wave`, `GameState.boss`, `Boss.health` y `Boss.alive`.
+- [x] T029 [US2] Validar US2 de forma independiente con `node --test tests/unit/boss.test.js tests/unit/collision.test.js tests/unit/game-state.test.js` y una partida hasta la oleada 3; corregir regresiones antes del checkpoint.
 
 **Checkpoint**: US1 y US2 funcionan juntas y US2 puede demostrarse de forma aislada.
 
@@ -124,18 +124,18 @@ persistencia tras recarga y degradación con almacenamiento bloqueado; ejecutar
 
 ### Tests for User Story 3
 
-- [ ] T030 [P] [US3] Añadir pruebas de validación, orden, recorte a cinco, persistencia, corrupción y almacenamiento bloqueado en `tests/unit/leaderboard.test.js`; cubrir `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date`, `LeaderboardLoadResult.entries`, `LeaderboardLoadResult.storageAvailable`, `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.maxRecord`.
-- [ ] T031 [US3] Retirar `tests/unit/record.test.js` porque la tabla sustituye al récord único y su cobertura pasa a `tests/unit/leaderboard.test.js`.
+- [x] T030 [P] [US3] Añadir pruebas de validación, orden, recorte a cinco, persistencia, corrupción y almacenamiento bloqueado en `tests/unit/leaderboard.test.js`; cubrir `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date`, `LeaderboardLoadResult.entries`, `LeaderboardLoadResult.storageAvailable`, `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.maxRecord`.
+- [x] T031 [US3] Retirar `tests/unit/record.test.js` porque la tabla sustituye al récord único y su cobertura pasa a `tests/unit/leaderboard.test.js`.
 
 ### Implementation for User Story 3
 
-- [ ] T032 [P] [US3] Crear `src/state/leaderboard.js` con `KEY`, `normalizeEntry`, `normalizeEntries`, `compare`, `today` y `createLeaderboardStore`; respetar `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date`, `LeaderboardLoadResult.entries`, `LeaderboardLoadResult.storageAvailable`, `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.maxRecord`.
-- [ ] T033 [US3] Actualizar `src/ui/screens.js` para renderizar la tabla en `start-scores` y `final-scores`, mostrar el estado vacío y destacar la fila nueva; usar `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date` y `LeaderboardAddResult.highlightIndex`.
-- [ ] T034 [P] [US3] Añadir en `styles/main.css` los estilos de tabla, estado vacío y `score-row--new`, manteniendo la paleta neón y el ajuste a 960 × 600.
-- [ ] T035 [US3] Actualizar `index.html` con las tablas de inicio y fin (`start-scores`, `final-scores`), el aviso `final-note` y el `<script>` de `src/state/leaderboard.js`; retirar los elementos de récord único de las pantallas.
-- [ ] T036 [US3] Integrar la tabla en `src/core/loop.js` y en el arranque de `index.html`: usar `leaderboard` en lugar de `store`, añadir la entrada al terminar, derivar `best` de la primera posición y pasar el resultado a `screens.showGameOver`; respetar `data-model.md` → `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `LeaderboardLoadResult.entries` y `LeaderboardLoadResult.storageAvailable`.
-- [ ] T037 [US3] Eliminar `src/state/record.js` y retirar sus referencias y su `<script>` de `index.html`, dejando la tabla como única persistencia.
-- [ ] T038 [US3] Validar US3 de forma independiente con `node --test tests/unit/leaderboard.test.js`, varias partidas en `index.html`, recarga y prueba de almacenamiento corrupto/bloqueado; corregir regresiones antes del checkpoint.
+- [x] T032 [P] [US3] Crear `src/state/leaderboard.js` con `KEY`, `normalizeEntry`, `normalizeEntries`, `compare`, `today` y `createLeaderboardStore`; respetar `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date`, `LeaderboardLoadResult.entries`, `LeaderboardLoadResult.storageAvailable`, `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `GameConfig.leaderboardSize`, `GameConfig.maxWave` y `GameConfig.maxRecord`.
+- [x] T033 [US3] Actualizar `src/ui/screens.js` para renderizar la tabla en `start-scores` y `final-scores`, mostrar el estado vacío y destacar la fila nueva; usar `data-model.md` → `LeaderboardEntry.score`, `LeaderboardEntry.wave`, `LeaderboardEntry.date` y `LeaderboardAddResult.highlightIndex`.
+- [x] T034 [P] [US3] Añadir en `styles/main.css` los estilos de tabla, estado vacío y `score-row--new`, manteniendo la paleta neón y el ajuste a 960 × 600.
+- [x] T035 [US3] Actualizar `index.html` con las tablas de inicio y fin (`start-scores`, `final-scores`), el aviso `final-note` y el `<script>` de `src/state/leaderboard.js`; retirar los elementos de récord único de las pantallas.
+- [x] T036 [US3] Integrar la tabla en `src/core/loop.js` y en el arranque de `index.html`: usar `leaderboard` en lugar de `store`, añadir la entrada al terminar, derivar `best` de la primera posición y pasar el resultado a `screens.showGameOver`; respetar `data-model.md` → `LeaderboardAddResult.entries`, `LeaderboardAddResult.highlightIndex`, `LeaderboardAddResult.entry`, `LeaderboardAddResult.storageAvailable`, `LeaderboardLoadResult.entries` y `LeaderboardLoadResult.storageAvailable`.
+- [x] T037 [US3] Eliminar `src/state/record.js` y retirar sus referencias y su `<script>` de `index.html`, dejando la tabla como única persistencia.
+- [x] T038 [US3] Validar US3 de forma independiente con `node --test tests/unit/leaderboard.test.js`, varias partidas en `index.html`, recarga y prueba de almacenamiento corrupto/bloqueado; corregir regresiones antes del checkpoint.
 
 **Checkpoint**: Las tres historias funcionan de forma integrada.
 
@@ -145,11 +145,11 @@ persistencia tras recarga y degradación con almacenamiento bloqueado; ejecutar
 
 **Purpose**: Verificación final, rendimiento y consistencia documental.
 
-- [ ] T039 [P] Ejecutar `node --test tests/unit/*.test.js` y corregir cualquier regresión de las pruebas existentes o nuevas.
-- [ ] T040 [P] Verificar que cada archivo de `src/` y `tests/unit/` respeta el límite de 300 líneas y que el orden de `<script>` de `index.html` coincide con las dependencias de `specs/002-powerups-boss-leaderboard/plan.md`.
-- [ ] T041 [P] Validar en Chrome y Firefox abriendo `index.html`: sin errores de consola, sin peticiones de red, power-ups visibles, jefe en oleada 3 con barra, tabla persistente y 60 FPS con varios efectos activos.
-- [ ] T042 [P] Recorrer `specs/002-powerups-boss-leaderboard/quickstart.md` y actualizar la guía si algún escenario o resultado esperado no coincide con la implementación.
-- [ ] T043 [P] Auditar las citas de `data-model.md`: confirmar que todos los campos restringidos de `GameConfig`, `GameState`, `PowerUp`, `ActiveEffects`, `Boss`, `Formation`, `Bullet`, `Invader` y `LeaderboardEntry`/resultados tienen al menos una tarea de implementación que los cita; añadir la cita que falte en `specs/002-powerups-boss-leaderboard/tasks.md`.
+- [x] T039 [P] Ejecutar `node --test tests/unit/*.test.js` y corregir cualquier regresión de las pruebas existentes o nuevas.
+- [x] T040 [P] Verificar que cada archivo de `src/` y `tests/unit/` respeta el límite de 300 líneas y que el orden de `<script>` de `index.html` coincide con las dependencias de `specs/002-powerups-boss-leaderboard/plan.md`.
+- [x] T041 [P] Validar en Chrome y Firefox abriendo `index.html`: sin errores de consola, sin peticiones de red, power-ups visibles, jefe en oleada 3 con barra, tabla persistente y 60 FPS con varios efectos activos.
+- [x] T042 [P] Recorrer `specs/002-powerups-boss-leaderboard/quickstart.md` y actualizar la guía si algún escenario o resultado esperado no coincide con la implementación.
+- [x] T043 [P] Auditar las citas de `data-model.md`: confirmar que todos los campos restringidos de `GameConfig`, `GameState`, `PowerUp`, `ActiveEffects`, `Boss`, `Formation`, `Bullet`, `Invader` y `LeaderboardEntry`/resultados tienen al menos una tarea de implementación que los cita; añadir la cita que falte en `specs/002-powerups-boss-leaderboard/tasks.md`.
 
 ---
 
@@ -269,7 +269,7 @@ node --test tests/unit/game-state.test.js
 
 ## Format Validation
 
-- [x] Todas las tareas usan `- [ ] TNNN` con identificador secuencial.
+- [x] Todas las tareas usan `- [x] TNNN` con identificador secuencial.
 - [x] Las tareas de historia incluyen `[US1]`, `[US2]` o `[US3]`.
 - [x] Las tareas paralelas incluyen `[P]` solo cuando no comparten archivo.
 - [x] Todas las tareas indican una ruta de archivo concreta.
