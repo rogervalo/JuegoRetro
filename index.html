@@ -88,7 +88,9 @@
       var sound = J.sound.createSoundEngine();
       window.addEventListener('pointerdown', function () { sound.unlock(); }, { once: true });
       window.addEventListener('keydown', function () { sound.unlock(); }, { once: true });
-      var sprites = J.sprites.createSpriteCache(config, J.theme.theme);
+      var shipImage = new Image();
+      shipImage.src = 'assets/naves.jpeg';
+      var sprites = J.sprites.createSpriteCache(config, J.theme.theme, shipImage);
       var renderer = J.renderer.createRenderer(
         document.getElementById('game'), config, J.theme.theme, sprites
       );

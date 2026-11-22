@@ -10,7 +10,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var TYPES = Object.freeze(['double', 'shield', 'life']);
+  var TYPES = Object.freeze(['evolution', 'shield', 'life']);
   var nextId = 1;
 
   function createPowerUp(type, x, y, config) {

@@ -68,9 +68,23 @@
     var canvas = makeCanvas(36, 36);
     var ctx = canvas.getContext('2d');
     var color = theme.powerUps[type];
-    if (type === 'double') {
-      glowRect(ctx, color, 8, 7, 6, 22, theme.glow);
-      glowRect(ctx, color, 22, 7, 6, 22, theme.glow);
+    if (type === 'evolution') {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = theme.glow;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(8, 22);
+      ctx.lineTo(18, 10);
+      ctx.lineTo(28, 22);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(8, 31);
+      ctx.lineTo(18, 19);
+      ctx.lineTo(28, 31);
+      ctx.stroke();
+      ctx.restore();
     } else if (type === 'shield') {
       ctx.save();
       ctx.strokeStyle = color;
@@ -115,9 +129,59 @@
     return canvas;
   }
 
-  function createSpriteCache(config, theme) {
+  function getShipCrop(level, config) {
+    var crops = config.evolutionCrops;
+    var index = Math.max(1, Math.min(crops.length, level || 1)) - 1;
+    return crops[index];
+  }
+
+  var BEAM_MASKS = [
+    [],
+    [
+      { x: 169, y: 0, w: 82, h: 54 },
+      { x: 392, y: 0, w: 84, h: 54 }
+    ],
+    [
+      { x: 179, y: 0, w: 68, h: 290 },
+      { x: 505, y: 0, w: 68, h: 290 }
+    ]
+  ];
+
+  function createShipFrames(image, config) {
+    var frames = [];
+    for (var i = 0; i < config.evolutionCrops.length; i += 1) {
+      var crop = config.evolutionCrops[i];
+      var canvas = makeCanvas(crop.w, crop.h);
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, 0, 0, crop.w, crop.h);
+      var masks = BEAM_MASKS[i] || [];
+      if (masks.length > 0) {
+        ctx.globalCompositeOperation = 'destination-out';
+        for (var j = 0; j < masks.length; j += 1) {
+          var mask = masks[j];
+          ctx.fillRect(mask.x, mask.y, mask.w, mask.h);
+        }
+      }
+      frames.push(canvas);
+    }
+    return frames;
+  }
+
+  function createSpriteCache(config, theme, shipImage) {
+    var shipFrames = null;
+
+    function getShipFrame(level) {
+      if (!shipImage || !shipImage.complete || !shipImage.naturalWidth) return null;
+      if (!shipFrames) shipFrames = createShipFrames(shipImage, config);
+      var index = Math.max(1, Math.min(shipFrames.length, level || 1)) - 1;
+      return shipFrames[index];
+    }
+
     return {
       ship: createShipSprite(theme),
+      shipImage: shipImage || null,
+      getShipCrop: getShipCrop,
+      getShipFrame: getShipFrame,
       invaders: [
         createInvaderSprite(theme, 0),
         createInvaderSprite(theme, 1),
@@ -128,7 +192,7 @@
         enemy: createBulletSprite(theme, theme.bulletEnemy, 12)
       },
       powerUps: {
-        double: createPowerUpSprite(theme, 'double'),
+        evolution: createPowerUpSprite(theme, 'evolution'),
         shield: createPowerUpSprite(theme, 'shield'),
         life: createPowerUpSprite(theme, 'life')
       },

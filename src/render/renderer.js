@@ -115,12 +115,34 @@
       ctx.restore();
     }
 
+    function drawShipImage(state, shipX) {
+      if (typeof sprites.getShipFrame !== 'function') return false;
+      var frame = sprites.getShipFrame(state.ship.level);
+      if (!frame) return false;
+      var scale = Math.min(56 / frame.width, 40 / frame.height);
+      var width = frame.width * scale;
+      var height = frame.height * scale;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(
+        frame,
+        Math.round(shipX - width / 2),
+        Math.round(state.ship.y - height / 2),
+        Math.round(width),
+        Math.round(height)
+      );
+      ctx.restore();
+      return true;
+    }
+
     function drawShip(state, alpha) {
       var shipX = lerp(previous(state.ship, 'prevX', 'x'), state.ship.x, alpha);
       drawShieldAura(state, shipX);
       var blinking = state.invulnerabilityLeft > 0 &&
         Math.floor(state.invulnerabilityLeft * 12) % 2 === 0;
-      if (!blinking) drawSprite(sprites.ship, shipX, state.ship.y);
+      if (!blinking) {
+        if (!drawShipImage(state, shipX)) drawSprite(sprites.ship, shipX, state.ship.y);
+      }
     }
 
     function drawEntities(state, alpha) {
@@ -140,19 +162,11 @@
     }
 
     function drawEffects(state) {
-      var y = 62;
+      if (state.effects.shield <= 0) return;
       ctx.textAlign = 'left';
-      if (state.effects.doubleShot > 0) {
-        ctx.fillStyle = theme.lime;
-        ctx.shadowColor = theme.lime;
-        ctx.fillText('DISPARO x2 ' + state.effects.doubleShot.toFixed(1) + 's', 20, y);
-        y += 24;
-      }
-      if (state.effects.shield > 0) {
-        ctx.fillStyle = theme.cyan;
-        ctx.shadowColor = theme.cyan;
-        ctx.fillText('ESCUDO ' + state.effects.shield.toFixed(1) + 's', 20, y);
-      }
+      ctx.fillStyle = theme.cyan;
+      ctx.shadowColor = theme.cyan;
+      ctx.fillText('ESCUDO ' + state.effects.shield.toFixed(1) + 's', 20, 62);
     }
 
     function drawBossBar(state) {

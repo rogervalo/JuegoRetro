@@ -36,7 +36,7 @@
       boss: null,
       bullets: [],
       powerUps: [],
-      effects: { doubleShot: 0, shield: 0 },
+      effects: { shield: 0 },
       rngState: config.randomSeed >>> 0,
       invulnerabilityLeft: 0,
       elapsedTime: 0

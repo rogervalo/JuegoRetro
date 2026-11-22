@@ -62,13 +62,22 @@ test('el disparo se libera al salir del campo', () => {
   assert.equal(game.fire(state, config).length, 1);
 });
 
-test('el disparo doble crea dos proyectiles y no supera la salva', () => {
+test('el nivel 2 crea dos proyectiles y no supera la salva', () => {
   const state = playing();
-  state.effects.doubleShot = config.doubleShotDuration;
+  state.ship.level = 2;
   const shots = game.fire(state, config);
   assert.equal(shots.length, 2);
   assert.equal(game.fire(state, config).length, 0);
   assert.equal(state.bullets.length, 2);
+});
+
+test('el nivel 3 crea tres proyectiles y no supera la salva', () => {
+  const state = playing();
+  state.ship.level = 3;
+  const shots = game.fire(state, config);
+  assert.equal(shots.length, 3);
+  assert.equal(game.fire(state, config).length, 0);
+  assert.equal(state.bullets.length, 3);
 });
 
 test('un disparo del jugador reduce la vida del jefe', () => {

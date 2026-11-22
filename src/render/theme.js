@@ -22,7 +22,7 @@
     bulletPlayer: '#b6ff3c',
     bulletEnemy: '#ff2fb9',
     powerUps: {
-      double: '#b6ff3c',
+      evolution: '#00f0ff',
       shield: '#00f0ff',
       life: '#ff2fb9'
     },

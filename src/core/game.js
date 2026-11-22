@@ -75,10 +75,24 @@
     if (deps.bullet.countActivePlayerBullets(state.bullets) > 0) return [];
 
     var y = state.ship.y - state.ship.height / 2 - 8;
+    var level = state.ship.level;
     var shots = [];
-    if (deps.powerups.isDoubleShotActive(state)) {
-      shots.push(deps.bullet.createBullet('player', state.ship.x - 8, y, config));
-      shots.push(deps.bullet.createBullet('player', state.ship.x + 8, y, config));
+    if (level >= config.evolutionMaxLevel) {
+      var lateralY = state.ship.y - state.ship.height / 2 - 4;
+      shots.push(deps.bullet.createBullet('player', state.ship.x, y, config));
+      shots.push(deps.bullet.createBullet(
+        'player', state.ship.x - config.evolutionSpreadLevel3, lateralY, config
+      ));
+      shots.push(deps.bullet.createBullet(
+        'player', state.ship.x + config.evolutionSpreadLevel3, lateralY, config
+      ));
+    } else if (level === 2) {
+      shots.push(deps.bullet.createBullet(
+        'player', state.ship.x - config.evolutionSpreadLevel2, y, config
+      ));
+      shots.push(deps.bullet.createBullet(
+        'player', state.ship.x + config.evolutionSpreadLevel2, y, config
+      ));
     } else {
       shots.push(deps.bullet.createBullet('player', state.ship.x, y, config));
     }
@@ -96,6 +110,7 @@
     if (state.phase !== 'playing' || state.invulnerabilityLeft > 0) return false;
     if (deps.powerups.isShieldActive(state)) return false;
     state.lives -= 1;
+    state.ship.level = 1;
     state.invulnerabilityLeft = config.invulnerabilityTime;
     if (state.lives <= 0) {
       state.lives = 0;

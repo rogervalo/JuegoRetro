@@ -108,19 +108,31 @@ test('el escudo bloquea la perdida de vida', () => {
   assert.equal(state.invulnerabilityLeft, 0);
 });
 
+test('la partida nueva inicia en nivel 1 sin disparo doble', () => {
+  const state = playing();
+  assert.equal(state.ship.level, 1);
+  assert.equal(state.effects.doubleShot, undefined);
+});
+
+test('perder una vida reinicia el nivel de evolucion', () => {
+  const state = playing();
+  state.ship.level = 3;
+  assert.equal(game.loseLife(state, config), true);
+  assert.equal(state.ship.level, 1);
+});
+
 test('reiniciar limpia efectos, power-ups y jefe', () => {
   const state = playing(80);
-  state.effects.doubleShot = 5;
   state.effects.shield = 5;
   state.powerUps.push({ active: true });
   state.wave = 3;
   state.boss = boss.createBoss(3, config);
   game.restart(state, config);
-  assert.equal(state.effects.doubleShot, 0);
   assert.equal(state.effects.shield, 0);
   assert.equal(state.powerUps.length, 0);
   assert.equal(state.boss, null);
   assert.equal(state.wave, 1);
+  assert.equal(state.ship.level, 1);
 });
 
 test('la oleada 3 crea un jefe y una formacion vacia', () => {

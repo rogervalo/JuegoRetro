@@ -16,7 +16,8 @@
       y: config.fieldHeight - 48,
       width: 38,
       height: 22,
-      speed: config.shipSpeed
+      speed: config.shipSpeed,
+      level: 1
     };
   }
 

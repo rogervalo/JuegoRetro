@@ -52,8 +52,13 @@
   }
 
   function applyPowerUp(state, powerUp, config) {
-    if (powerUp.type === 'double') {
-      state.effects.doubleShot = config.doubleShotDuration;
+    if (powerUp.type === 'evolution') {
+      if (state.ship.level < config.evolutionMaxLevel) {
+        state.ship.level += 1;
+      } else {
+        state.score += config.evolutionBonus;
+        if (state.score > state.best) state.best = state.score;
+      }
     } else if (powerUp.type === 'shield') {
       state.effects.shield = config.shieldDuration;
     } else if (state.lives < config.maxLives) {
@@ -88,16 +93,11 @@
   }
 
   function updateEffects(state, dt) {
-    state.effects.doubleShot = Math.max(0, state.effects.doubleShot - dt);
     state.effects.shield = Math.max(0, state.effects.shield - dt);
   }
 
   function isShieldActive(state) {
     return state.effects.shield > 0;
-  }
-
-  function isDoubleShotActive(state) {
-    return state.effects.doubleShot > 0;
   }
 
   return {
@@ -107,7 +107,6 @@
     applyPowerUp: applyPowerUp,
     advancePowerUps: advancePowerUps,
     updateEffects: updateEffects,
-    isShieldActive: isShieldActive,
-    isDoubleShotActive: isDoubleShotActive
+    isShieldActive: isShieldActive
   };
 });
