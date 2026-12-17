@@ -169,7 +169,7 @@ no cambia.
 - **FR-017**: El sprite visible MUST corresponder al nivel actual y MUST
   obtenerse de la imagen local proporcionada; el fondo sólido, los haces
   decorativos y cualquier parte de las naves vecinas MUST quedar fuera del
-  recorte.
+  sprite final renderizado (recorte más máscaras de haces).
 - **FR-018**: La nave evolucionada MUST mantener la misma caja de colisión,
   velocidad, controles y comportamiento de invulnerabilidad que la nave de
   Nivel 1.
@@ -213,18 +213,19 @@ no cambia.
 - **SC-004**: En el 100% de las pérdidas de vida, la nave vuelve al Nivel 1 de
   inmediato; los impactos bloqueados por escudo o invulnerabilidad producen 0
   reinicios de nivel.
-- **SC-005**: El nivel de evolución se conserva durante al menos 10 oleadas o 5
-  minutos de juego sin perder una vida, y se reinicia en cada partida nueva.
+- **SC-005**: El nivel de evolución se conserva durante al menos 10 oleadas
+  consecutivas sin perder una vida, y se reinicia en cada partida nueva.
 - **SC-006**: En Chrome y Firefox, los tres sprites se muestran sin rectángulo
-  negro, fondo sólido, halo oscuro ni partes de la nave vecina en el 100% de las
-  comprobaciones visuales.
+  negro, fondo sólido, halo oscuro, haces decorativos ni partes de la nave
+  vecina en el 100% de las comprobaciones visuales.
 - **SC-007**: En Nivel 3, el 100% de los ítems de evolución adicionales otorgan
   la bonificación fija sin superar el nivel 3.
 - **SC-008**: La funcionalidad existente de jefes, escudo, vida extra, puntuación,
   récord y tabla de mejores puntajes sigue funcionando sin regresiones
   observables.
 - **SC-009**: La partida mantiene una experiencia fluida de 60 FPS con varios
-  ítems y efectos activos, sin errores de consola ni peticiones de red.
+  ítems y efectos activos, sin errores de consola ni peticiones de red. Se mide
+  con `tests/performance/fps-harness.html` (ver `quickstart.md`).
 
 ## Assumptions
 

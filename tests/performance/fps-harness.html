@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medición FPS - Space Invaders Neon</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #05070d; color: #d7f9ff; font: 14px/1.4 monospace; }
+    canvas { display: block; width: 960px; height: 600px; border: 1px solid #00f0ff; }
+    #result { margin-top: 16px; white-space: pre-wrap; }
+    .pass { color: #7dff9b; }
+    .fail { color: #ff6b8a; }
+  </style>
+</head>
+<body>
+  <canvas id="bench" width="960" height="600"></canvas>
+  <pre id="result">Ejecutando medición...</pre>
+
+  <script src="../../src/core/config.js"></script>
+  <script src="../../src/core/geometry.js"></script>
+  <script src="../../src/entities/ship.js"></script>
+  <script src="../../src/entities/invader.js"></script>
+  <script src="../../src/entities/bullet.js"></script>
+  <script src="../../src/entities/powerup.js"></script>
+  <script src="../../src/entities/formation.js"></script>
+  <script src="../../src/entities/boss.js"></script>
+  <script src="../../src/state/game-state.js"></script>
+  <script src="../../src/state/leaderboard.js"></script>
+  <script src="../../src/input/keyboard.js"></script>
+  <script src="../../src/render/theme.js"></script>
+  <script src="../../src/render/sprites.js"></script>
+  <script src="../../src/render/renderer.js"></script>
+  <script src="../../src/ui/screens.js"></script>
+  <script src="../../src/core/powerups.js"></script>
+  <script src="../../src/core/combat.js"></script>
+  <script src="../../src/core/game.js"></script>
+  <script src="../../src/audio/sound.js"></script>
+  <script src="../../src/core/loop.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var WARMUP_MS = 1500;
+      var SAMPLE_MS = 5000;
+      var MIN_AVG_FPS = 58;
+      var MAX_P95_FRAME_MS = 20;
+      var output = document.getElementById('result');
+      var canvas = document.getElementById('bench');
+      var result = { status: 'pending' };
+      window.__FPS_RESULT__ = result;
+
+      function finish(data) {
+        result = data;
+        window.__FPS_RESULT__ = data;
+        output.textContent = JSON.stringify(data, null, 2);
+        output.className = data.pass ? 'pass' : 'fail';
+      }
+
+      function fail(message) {
+        finish({ status: 'error', pass: false, error: message });
+      }
+
+      function percentile(values, ratio) {
+        var sorted = values.slice().sort(function (a, b) { return a - b; });
+        var index = Math.min(sorted.length - 1, Math.floor(sorted.length * ratio));
+        return sorted[index];
+      }
+
+      function start() {
+        var J = window.JuegoIA;
+        var config = J.config.config;
+        var state = J.gameState.createGameState(config, 0);
+        J.game.start(state, config, 0);
+        state.phase = 'playing';
+        state.wave = 10;
+        state.score = 12345;
+        state.lives = 99;
+        state.formation = J.formation.createFormation(10, config);
+        state.boss = J.boss.createBoss(10, config);
+        state.ship.level = config.evolutionMaxLevel;
+        state.effects.shield = 9999;
+        state.invulnerabilityLeft = 0;
+
+        var types = ['evolution', 'shield', 'life', 'evolution', 'shield'];
+        for (var i = 0; i < types.length; i += 1) {
+          state.powerUps.push(J.powerup.createPowerUp(
+            types[i], 120 + i * 150, 160 + i * 26, config
+          ));
+        }
+        for (var j = 0; j < 8; j += 1) {
+          state.bullets.push(J.bullet.createBullet(
+            'player', 120 + j * 90, 500 - j * 24, config
+          ));
+        }
+
+        var sprites = J.sprites.createSpriteCache(config, J.theme.theme, image);
+        var renderer = J.renderer.createRenderer(canvas, config, J.theme.theme, sprites);
+        var screens = {
+          bindActions: function () {},
+          hideAll: function () {},
+          showGameOver: function () {}
+        };
+        var leaderboard = {
+          add: function (score, wave, date) {
+            return { entries: [{ score: score, wave: wave, date: date }], highlightIndex: 0 };
+          },
+          today: function () { return '2026-11-24'; }
+        };
+        var input = { state: { left: false, right: false, fireRequested: false } };
+        var samples = [];
+        var nativeRaf = window.requestAnimationFrame.bind(window);
+
+        window.requestAnimationFrame = function (callback) {
+          return nativeRaf(function (timestamp) {
+            samples.push(timestamp);
+            callback(timestamp);
+          });
+        };
+
+        var loop = J.loop.createLoop({
+          state: state,
+          config: config,
+          input: input,
+          renderer: renderer,
+          screens: screens,
+          leaderboard: leaderboard,
+          sound: null,
+          best: 0
+        });
+        var fireTimer = setInterval(function () {
+          input.state.fireRequested = true;
+        }, 200);
+        var startedAt = performance.now();
+
+        setTimeout(function () {
+          clearInterval(fireTimer);
+          loop.stop();
+
+          var sampleStart = startedAt + WARMUP_MS;
+          var windowSamples = samples.filter(function (timestamp) {
+            return timestamp >= sampleStart;
+          });
+          if (windowSamples.length < 30) {
+            fail('Muestras insuficientes: ' + windowSamples.length);
+            return;
+          }
+
+          var deltas = [];
+          for (var k = 1; k < windowSamples.length; k += 1) {
+            deltas.push(windowSamples[k] - windowSamples[k - 1]);
+          }
+          var durationMs = windowSamples[windowSamples.length - 1] - windowSamples[0];
+          var avgFps = (windowSamples.length - 1) * 1000 / durationMs;
+          var p95FrameMs = percentile(deltas, 0.95);
+          var maxFrameMs = Math.max.apply(null, deltas);
+          var pass = avgFps >= MIN_AVG_FPS && p95FrameMs <= MAX_P95_FRAME_MS;
+
+          finish({
+            status: 'done',
+            pass: pass,
+            avgFps: Number(avgFps.toFixed(2)),
+            p95FrameMs: Number(p95FrameMs.toFixed(2)),
+            maxFrameMs: Number(maxFrameMs.toFixed(2)),
+            frames: windowSamples.length,
+            sampleMs: Number(durationMs.toFixed(0)),
+            warmupMs: WARMUP_MS,
+            criteria: { minAvgFps: MIN_AVG_FPS, maxP95FrameMs: MAX_P95_FRAME_MS }
+          });
+        }, WARMUP_MS + SAMPLE_MS + 300);
+      }
+
+      var image = new Image();
+      image.onload = start;
+      image.onerror = function () { fail('No se pudo cargar assets/naves.jpeg'); };
+      image.src = '../../assets/naves.jpeg';
+    }());
+  </script>
+</body>
+</html>

@@ -18,19 +18,19 @@
 ## Decision 2: Delimitación de coordenadas fuente y exclusión de rayos láser
 
 - **Decisión**: Utilizar rectángulos de recorte fuente medidos analíticamente sobre `assets/naves.jpeg` (resolución original 2816 × 1536 px):
-  - **Nivel 1 (Izquierda)**: `sx: 270`, `sy: 870`, `sw: 410`, `sh: 433` (Centro visual en $x \approx 475$). Los rayos láser superiores concluyen en $y \approx 855$.
-  - **Nivel 2 (Centro)**: `sx: 1069`, `sy: 798`, `sw: 644`, `sh: 511` (Centro visual en $x \approx 1390$). Los haces laterales concluyen en $y \approx 849$.
-  - **Nivel 3 (Derecha)**: `sx: 1912`, `sy: 670`, `sw: 739`, `sh: 633` (Centro visual en $x \approx 2281$). El haz central concluye en $y \approx 655$ y los laterales en $y \approx 799$.
-- **Justificación**: Aísla el cuerpo, alas y propulsores de cada nave sin capturar los rayos láser decorativos superiores ni solapar las naves contiguas.
+  - **Nivel 1 (Izquierda)**: `sx: 270`, `sy: 870`, `sw: 410`, `sh: 433` (Centro visual en $x \approx 475$). El haz central concluye en $y \approx 855$, antes del recorte.
+  - **Nivel 2 (Centro)**: `sx: 1069`, `sy: 798`, `sw: 644`, `sh: 511` (Centro visual en $x \approx 1390$). Los haces laterales concluyen en $y \approx 849$ y se eliminan con máscaras.
+  - **Nivel 3 (Derecha)**: `sx: 1912`, `sy: 670`, `sw: 739`, `sh: 633` (Centro visual en $x \approx 2281$). El haz central concluye en $y \approx 655$; los laterales llegan hasta $y \approx 950$ y se eliminan con máscaras de altura $290$ px.
+- **Justificación**: Aísla el cuerpo, alas y propulsores de cada nave sin capturar los rayos láser decorativos superiores ni solapar las naves contiguas. Los haces que caen dentro de los recortes de Nivel 2 y Nivel 3 se borran con `destination-out` sin leer píxeles.
 - **Alternativas descartadas**:
   - *División uniforme en 3 columnas iguales*: Descartada porque las naves tienen diferentes anchos y posiciones verticales, lo que capturaría rayos y fondos indeseados.
 
 ## Decision 3: Patrones de disparo y regla de salva única
 
 - **Decisión**:
-  - **Nivel 1**: 1 proyectil central en `(ship.x, ship.y - 12)`.
-  - **Nivel 2**: 2 proyectiles paralelos en `(ship.x - 8, ship.y - 12)` y `(ship.x + 8, ship.y - 12)`.
-  - **Nivel 3**: 3 proyectiles simultáneos: central en `(ship.x, ship.y - 12)` y dos laterales en `(ship.x - 14, ship.y - 8)` y `(ship.x + 14, ship.y - 8)`.
+  - **Nivel 1**: 1 proyectil central en `(ship.x, ship.y - ship.height / 2 - 8)`.
+  - **Nivel 2**: 2 proyectiles paralelos en `(ship.x - 8, ship.y - ship.height / 2 - 8)` y `(ship.x + 8, ship.y - ship.height / 2 - 8)`.
+  - **Nivel 3**: 3 proyectiles simultáneos: central en `(ship.x, ship.y - ship.height / 2 - 8)` y dos laterales en `(ship.x - 14, ship.y - ship.height / 2 - 4)` y `(ship.x + 14, ship.y - ship.height / 2 - 4)`.
   - **Regla de salva única**: Se valida `countActivePlayerBullets(state.bullets) === 0` antes de permitir un nuevo disparo. Todos los proyectiles generados en una salva deben salir de pantalla o colisionar antes de poder disparar de nuevo.
 - **Justificación**: Cumple con FR-006, FR-007, FR-008 y FR-009 preservando el equilibrio y la mecánica clásica del juego.
 
@@ -48,3 +48,9 @@
 
 - **Decisión**: En `index.html`, cargar `assets/naves.jpeg` de forma no bloqueante. `sprites.js` crea los sprites; si la imagen está cargada la utiliza, y si no ha cargado o falla, degrada automáticamente a la nave procedural vectorial neón existente.
 - **Justificación**: Garantiza robustez total: el bucle de juego nunca se bloquea ni muestra una pantalla en blanco si el archivo tarda en leerse o no se encuentra.
+
+## Decision 6: Medición reproducible de SC-009
+
+- **Decisión**: Validar SC-009 con `tests/performance/fps-harness.html`, un arnés sin dependencias que carga la partida en oleada 10 con jefe, cinco power-ups, ocho disparos, Nivel 3 y escudo activo. Descarta 1,5 s de calentamiento y mide 5 s de `requestAnimationFrame`; publica `avgFps`, `p95FrameMs`, `maxFrameMs` y `frames` en `window.__FPS_RESULT__`.
+- **Criterio**: `avgFps >= 58` y `p95FrameMs <= 20`. El umbral de 58 FPS absorbe la variación del monitor sin aceptar caídas sostenidas por debajo del presupuesto de 16,67 ms; el percentil 95 evita que un pico aislado invalide la medición.
+- **Justificación**: Convierte SC-009 en una comprobación objetiva y repetible, sin añadir dependencias de ejecución al juego ni medir con herramientas externas no documentadas.

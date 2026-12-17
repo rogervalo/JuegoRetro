@@ -20,7 +20,7 @@ precalculados. Así se evita `getImageData()` y el error de canvas contaminado q
 Chrome y Firefox lanzan al abrir `index.html` desde `file://`. La imagen se carga
 de forma asíncrona y, si falla, se usa la nave procedural existente como
 degradación. La lógica de evolución y los patrones de disparo permanecen puros y
-probables en Node sin DOM.
+comprobables en Node sin DOM.
 
 ## Technical Context
 
@@ -47,7 +47,8 @@ colisiones y estado.
 **Performance Goals**: 60 FPS sostenidos (~16,67 ms por fotograma), paso fijo de
 1/60 s y máximo de 5 pasos de recuperación. Los sprites se recortan con
 `drawImage` acelerado por GPU; no hay lectura de píxeles ni asignaciones por
-fotograma.
+fotograma. La medición se realiza con `tests/performance/fps-harness.html`
+(1,5 s de calentamiento, 5 s de muestra, `avgFps >= 58` y `p95FrameMs <= 20`).
 
 **Constraints**: Cero dependencias, cero peticiones de red, apertura directa,
 estética neón, archivos de hasta 300 líneas, lógica determinista sin DOM y sin
@@ -65,7 +66,7 @@ audio nuevo. No se añaden controles; se reutiliza la acción de disparo existen
 | I. Zero-Dependency Browser Stack (NON-NEGOTIABLE) | PASS | Sin librerías, CDN, servidor ni bundler; scripts clásicos y `index.html` directo |
 | II. Frame Budget Discipline (NON-NEGOTIABLE) | PASS | `drawImage` con `screen` en GPU, sprites en caché y sin `getImageData` ni bucles de píxeles |
 | III. Modular, Organized Code | PASS | Cambios acotados en `config`, `ship`, `powerups`, `game`, `sprites` y `renderer`; ningún archivo supera 300 líneas |
-| IV. Deterministic, Separated Game Logic | PASS | `Ship.level`, patrones de disparo y reinicio por vida son puros y probables en Node sin DOM |
+| IV. Deterministic, Separated Game Logic | PASS | `Ship.level`, patrones de disparo y reinicio por vida son puros y comprobables en Node sin DOM |
 | V. Retro Neon Aesthetic Consistency | PASS | Mezcla aditiva `screen` sobre fondo `#05060f`, icono cian de evolución y aura de escudo existente |
 | VI. Self-Contained Assets & Offline Operation | PASS | Se usa el recurso local `assets/naves.jpeg`; cero peticiones de red y fallback procedural |
 | VII. Simplicity & Scope Discipline | PASS | Solo FR-001 a FR-022; se sustituye el disparo doble temporal y no se añade audio, móvil ni persistencia de evolución |
@@ -90,7 +91,7 @@ specs/003-ship-evolution/
 │   └── ui-contract.md
 ├── checklists/
 │   └── requirements.md
-└── tasks.md             # Fase 2 (/speckit.tasks), no creado aquí
+└── tasks.md             # Fase 2 (/speckit.tasks)
 ```
 
 ### Source Code (repository root)

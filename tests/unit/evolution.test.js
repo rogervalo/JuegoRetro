@@ -103,6 +103,26 @@ test('el nivel de evolucion se conserva al cambiar de oleada', () => {
   assert.equal(state.ship.level, 3);
 });
 
+test('el nivel de evolucion se conserva durante 10 oleadas consecutivas', () => {
+  const state = playing();
+  state.ship.level = 3;
+
+  for (let i = 0; i < 10; i += 1) {
+    state.invulnerabilityLeft = 1;
+    if (state.boss) {
+      state.boss.alive = false;
+    } else {
+      state.formation.enemies.forEach((enemy) => {
+        enemy.alive = false;
+      });
+    }
+    game.step(state, controls(), config.fixedStep, config);
+  }
+
+  assert.equal(state.wave, 11);
+  assert.equal(state.ship.level, 3);
+});
+
 test('perder una vida reinicia la evolucion al nivel 1', () => {
   const state = playing();
   state.ship.level = 3;

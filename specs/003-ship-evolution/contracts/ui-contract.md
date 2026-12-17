@@ -19,17 +19,17 @@
 
 - **Diseño del icono**:
   - Glifo vectorial neón estilizado que representa mejora ascendente: doble chevron o flecha doble apuntando hacia arriba (`^ ^`).
-  - **Color**: Cian brillante (`#00f0ff`) con resplandor neón exterior (`ctx.shadowColor = '#00f0ff'`, `ctx.shadowBlur = 6`).
-  - **Dimensiones**: $16 \times 16$ píxeles, pre-renderizado en un canvas en memoria dentro de `createSpriteCache`.
-  - **Clave en caché**: `sprites.powerups.evolution`.
+  - **Color**: Cian brillante (`#00f0ff`) con resplandor neón exterior (`ctx.shadowColor = '#00f0ff'`, `ctx.shadowBlur = theme.glow`).
+  - **Dimensiones**: $36 \times 36$ píxeles, pre-renderizado en un canvas en memoria dentro de `createSpriteCache`.
+  - **Clave en caché**: `sprites.powerUps.evolution`.
 
 ---
 
 ## 3. Renderizado de la Nave del Jugador (`src/render/renderer.js`)
 
 - **Selección de nivel**:
-  - La nave se dibuja en la posición interpolada `(renderX, renderY)` con dimensiones visuales adaptadas (ancho: 44 px, alto: 32 px para preservar estética y proporciones relativas).
+  - La nave se dibuja en la posición interpolada `(renderX, renderY)` con dimensiones visuales adaptadas hasta $56 \times 40$ px, preservando la proporción del recorte.
   - Se selecciona el recorte correspondiente a `state.ship.level` ($1$, $2$ o $3$).
 - **Efectos visuales superpuestos**:
-  - **Invulnerabilidad**: Si `state.invulnerabilityLeft > 0`, se aplica parpadeo visual modulando la opacidad (`ctx.globalAlpha = Math.floor(timer * 20) % 2 === 0 ? 0.3 : 1.0`).
+  - **Invulnerabilidad**: Si `state.invulnerabilityLeft > 0`, la nave parpadea omitiendo su dibujo cuando `Math.floor(state.invulnerabilityLeft * 12) % 2 === 0`.
   - **Escudo activo**: Si `state.effects.shield > 0`, se dibuja el anillo neón cian elíptico alrededor de la nave, centrado en `(renderX, renderY)`.
